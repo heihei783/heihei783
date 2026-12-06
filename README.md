@@ -16,6 +16,7 @@
 - 🎓 在**重庆邮电大学**读书。
 - 🧱 主攻**后端**：Go（Gin / GORM）写业务与实时通信。
 - 🤖 兼顾**AI Agent 工程化**：规划 → 调度 → 工具调用 → 结果验证 → 可回放的 Trace，而不只是「套一层聊天框」。
+- 🖥️ 也做**前端与跨端**：React + TypeScript + Capacitor 打包 Android / Web，本地优先（SQLite / 端侧直连）而不是「什么都丢给服务器」。
 
 
 ---
@@ -31,6 +32,28 @@
 把 **Live2D 桌面陪伴** 和 **可用的 AI Agent** 放在同一个应用里：Planner 生成带依赖与验收条件的子任务，Scheduler 按 DAG 就绪状态调度 Worker，真实执行搜索、文件、Python、Shell、浏览器操作，聊天页实时展示执行卡片、工具调用与证据，支持失败重试、局部重规划、跨轮记忆、知识库问答、可打断语音与口型联动。
 
 `Python 3.12+ · FastAPI · LangGraph · Live2D · Apache-2.0` → [**查看仓库**](https://github.com/heihei783/lightme)
+
+### 📒 GoNote · 本地优先的星空账本，账单和笔记都不上云
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/heihei783/GoNote/main/docs/screenshots/mobile-dashboard-zh.png" alt="GoNote 笔记首页" width="24%" />
+  <img src="https://raw.githubusercontent.com/heihei783/GoNote/main/docs/screenshots/mobile-ledger.png" alt="GoNote 记账看板" width="24%" />
+  <img src="https://raw.githubusercontent.com/heihei783/GoNote/main/docs/screenshots/mobile-ai.png" alt="GoNote AI 助手" width="24%" />
+</p>
+
+把**记账**、**私密笔记**和**AI 助手**塞进同一个 Android / Web 应用，所有数据只落在本机 SQLite：没有登录注册、没有自建数据库、不强制上云。`.xlsx / .xls / .csv / .json / .txt` 账单直接导入（兼容微信、支付宝导出，自动识别转账收入并过滤余额宝、零钱通这类内部划转），支持周 / 月 / 年收支趋势与「支出分类去处 / 收入分类来源」双饼图；AI 助手端侧直连 DeepSeek / OpenAI / Claude / Gemini / Kimi / 通义 / 智谱等厂商，实时刷新推理过程与工具调用进度，能拍张小票直接记账，也能在对话里渲染交互式图表。
+
+`React 19 · TypeScript · Vite · Capacitor 8 · SQLite · TailwindCSS` → [**查看仓库**](https://github.com/heihei783/GoNote) ｜ [**下载 APK**](https://github.com/heihei783/GoNote/releases)
+
+### 🎧 saku music · 一套归一化接口，接住三家音乐平台
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/heihei783/saku_music/main/docs/screenshots/console-search.png" alt="saku music 网关控制台" width="92%" />
+</p>
+
+网易云、QQ 音乐、酷狗的字段差异全部收进一层归一化领域模型，后端按 `transport → service → domain → platform → infra` 五层单向依赖，三个接口面刻意分开：**Meting 兼容层**（`/meting`、`/api.php`，可直接顶掉现成的 PHP 部署）、**归一化层**（`/api/v1/*`：搜索、我喜欢的音乐、歌单、SSE 扫码登录推送）、**原始转发层**（`/api/<provider>/*`，网易云 459 条路由全部可用，不必等适配器补齐）。登录态集中在网关一个会话里（cookie `saku_sid` / `X-Session-Id` / Bearer 三选一），客户端永远碰不到 `MUSIC_U` 这种凭据；落盘防抖，扫码完立刻重启也不掉登录。自带零构建的 `saku studio` 播放器：跨平台收藏合并去重、发现页、同步歌词、128k / 320k / FLAC 音质切换、下载到本地目录、酷狗概念版每日 VIP 自动领取。
+
+`Go 1.24+ · 五层架构 · SSE · Meting 兼容 · Node sidecar 托管` → [**查看仓库**](https://github.com/heihei783/saku_music)
 
 ### 其余项目一览
 
@@ -65,6 +88,13 @@
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+
+**前端与跨端**
+
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Capacitor](https://img.shields.io/badge/Capacitor-119EFF?style=flat-square&logo=capacitor&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 
 **AI 与工程化**
 
