@@ -13,7 +13,6 @@
 
 ## 🧭 关于我
 
-- 🎓 在**重庆邮电大学**读书。
 - 🧱 主攻**后端**：Go（Gin / GORM）写业务与实时通信。
 - 🤖 兼顾**AI Agent 工程化**：规划 → 调度 → 工具调用 → 结果验证 → 可回放的 Trace，而不只是「套一层聊天框」。
 - 🖥️ 也做**前端与跨端**：React + TypeScript + Capacitor 打包 Android / Web，本地优先（SQLite / 端侧直连）而不是「什么都丢给服务器」。
@@ -48,7 +47,7 @@
 ### 🎧 saku music · 一套归一化接口，接住三家音乐平台
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/heihei783/saku_music/main/docs/screenshots/console-search.png" alt="saku music 网关控制台" width="92%" />
+  <img src="https://raw.githubusercontent.com/heihei783/saku_music/main/docs/screenshots/light.png" alt="saku music" width="92%" />
 </p>
 
 网易云、QQ 音乐、酷狗的字段差异全部收进一层归一化领域模型，后端按 `transport → service → domain → platform → infra` 五层单向依赖，三个接口面刻意分开：**Meting 兼容层**（`/meting`、`/api.php`，可直接顶掉现成的 PHP 部署）、**归一化层**（`/api/v1/*`：搜索、我喜欢的音乐、歌单、SSE 扫码登录推送）、**原始转发层**（`/api/<provider>/*`，网易云 459 条路由全部可用，不必等适配器补齐）。登录态集中在网关一个会话里（cookie `saku_sid` / `X-Session-Id` / Bearer 三选一），客户端永远碰不到 `MUSIC_U` 这种凭据；落盘防抖，扫码完立刻重启也不掉登录。自带零构建的 `saku studio` 播放器：跨平台收藏合并去重、发现页、同步歌词、128k / 320k / FLAC 音质切换、下载到本地目录、酷狗概念版每日 VIP 自动领取。
